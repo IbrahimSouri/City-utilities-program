@@ -1,0 +1,167 @@
+/* 
+    project.c — Utility Billing System
+    Student id:
+    Student Name:
+*/
+#include <stdio.h>
+#include <ctype.h>
+#include <string.h>
+#include <math.h>
+/* ===== Prototypes (as required) ===== */
+void billing_calculator(void);
+float compute_total(int consumption, float base_rate);
+void usage_analyzer(int usage[]);
+void username_format(void);
+void usage_matrix(void);
+void usage_file_processor(void);
+
+int main(void) {
+    int num;
+    printf("CITY UTILITY SERVICES - MAIN MENU\n");
+    printf("1. Billing Calculator\n");
+    printf("2. Usage Analyzer\n");
+    printf("3. Customer Username Format\n");
+    printf("4. Usage Matrix\n");
+    printf("5. Usage File Processor\n");
+    printf("Enter choice:\n");
+    scanf("%d",&num);
+    if(num==1 ){
+        
+    
+    billing_calculator();}
+    
+    if(num==2){
+        int usage[30];
+        for(int i=0;i<30;i++){
+            scanf("%d",&usage[i]);
+        }
+        usage_analyzer(usage);
+    }
+    if(num==3){
+        username_format();
+    }
+    if(num==4){
+  usage_matrix();
+    }
+    if(num==5){
+      usage_file_processor();
+    }
+
+    return 0;
+}
+void billing_calculator(void){
+    int previous;
+    int current;
+    float base_rate;
+    scanf("%d %d %f",&previous,&current,&base_rate);
+    if(previous>=0 && current>=previous && base_rate>=0.01f && base_rate<=2){
+        int consumption=current-previous;
+        printf("consumption=%d, total=%.2f",consumption,compute_total(consumption,base_rate));
+        
+    }
+        else{
+           printf("Invalid input");
+        }
+
+
+
+    
+}
+float compute_total(int consumption, float base_rate){
+    return consumption*base_rate;
+    
+}
+void usage_analyzer(int usage[]){
+    int sum=0;
+    double x;
+    for(int i=0;i<30;i++){
+        sum+=usage[i];
+    }
+    x=sqrt(sum);
+    printf("total=%d, sqrt(total)=%.2lf",sum,x);
+  
+}
+void username_format(void){
+    char name[121];
+    int sum=0;
+    int i;
+    scanf("%s",name);
+    for( i=0;name[i]!='\0';i++){
+        if(name[i]>='0' && name[i]<='9'){
+            sum+=1;
+        }
+    
+    if(name[i]>='a'&& name[i]<='z'){
+        name[i]=name[i]-32;}
+        
+    }
+    printf("UPPERCASE=%s, digits=%d",name,sum);
+}
+
+
+
+
+
+void usage_matrix(void){        
+    int row ;           
+    int coloum;
+     scanf("%d %d",&row ,&coloum);
+     int sum[coloum];
+    int arr[row][coloum];
+    if(coloum<3 || coloum>12 || row<2 || row>5){
+        printf("Invalid input");
+        printf("\n");
+    }
+    for(int i=0;i<row;i++){
+        for(int j=0;j<coloum;j++){
+            scanf("%d",&arr[i][j]);
+            
+        }
+    }
+    
+    for(int j=0;j<coloum;j++){
+        sum[j]=0;
+        for(int i=0;i<row;i++){
+        sum[j]+=arr[i][j];
+        }
+
+         }
+         
+         
+    
+    for(int j=0;j<coloum;j++){
+        printf("%d",sum[j]);
+         if(j<coloum-1){       
+             printf(" ");
+    }
+   
+}
+}
+
+
+
+
+
+
+
+
+
+
+
+void usage_file_processor(void){
+    FILE*input=fopen("input.txt","r");
+    FILE*output=fopen("output.txt","w");
+  
+    int previous,current;
+    float base_rate,total;
+    int consumption;
+ while(fscanf(input,"%d %d %f",&previous,&current,&base_rate)==3){
+     consumption=current-previous;
+     total=consumption*base_rate;
+     fprintf(output,"CONSUMPTION=%d TOTAL=%.2f\n",consumption,total);
+     
+     
+ }
+    fclose(input);
+    fclose(output);
+}
